@@ -6,6 +6,10 @@ Choose a pattern to solve an observed design pressure. Examples are Python/Java 
 
 ## Contents
 
+- [What are the 23 Gang of Four design patterns?](#what-are-the-23-gang-of-four-design-patterns)
+  - [Creational patterns](#creational-patterns)
+  - [Structural patterns](#structural-patterns)
+  - [Behavioral patterns](#behavioral-patterns)
 - [1. Strategy vs. a simple conditional?](#1-strategy-vs-a-simple-conditional)
 - [2. Factory, abstract factory, and builder?](#2-factory-abstract-factory-and-builder)
 - [3. Adapter vs. facade vs. decorator vs. proxy?](#3-adapter-vs-facade-vs-decorator-vs-proxy)
@@ -18,6 +22,333 @@ Choose a pattern to solve an observed design pressure. Examples are Python/Java 
 - [Circuit breaker](#circuit-breaker)
 - [10. How do you answer “Which patterns have you used?”](#10-how-do-you-answer-which-patterns-have-you-used)
 - [References](#references)
+
+## What are the 23 Gang of Four design patterns?
+
+The Gang of Four (GoF) catalog contains **5 creational, 7 structural, and 11 behavioral** patterns. Remember **create → compose → collaborate**.
+
+| Category | What it answers | Patterns |
+|---|---|---|
+| Creational (5) | How do we create objects? | Abstract Factory, Builder, Factory Method, Prototype, Singleton |
+| Structural (7) | How do we compose classes and objects? | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
+| Behavioral (11) | How do objects communicate and share responsibilities? | Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor |
+
+### Creational patterns
+
+#### Abstract Factory
+
+Create a family of related objects through one factory interface. A provisioning service uses the same interface to obtain compute and storage clients, and the selected factory supplies both for OCI or both for AWS. This keeps provider choices consistent across products that work together.
+
+```mermaid
+flowchart TD
+    service["Provisioning service"] --> factory["Cloud factory interface"]
+    factory --> oci["OCI factory"]
+    factory --> aws["AWS factory"]
+    oci --> oc["OCI compute client"]
+    oci --> os["OCI storage client"]
+    aws --> ac["AWS compute client"]
+    aws --> as["AWS storage client"]
+```
+
+#### Builder
+
+Assemble a complex object in steps and validate it when building the final result. An HTTP request builder collects a URL, headers, and a timeout, then returns a request from `build()`. This helps when construction has many optional settings or constraints across settings.
+
+```mermaid
+flowchart TD
+    url["URL"] --> builder["Request builder"]
+    headers["Headers"] --> builder
+    timeout["Timeout"] --> builder
+    builder -->|build and validate| request["HTTP request"]
+```
+
+#### Factory Method
+
+Let a base class use a product through a shared interface and let subclasses decide which concrete product to create. A report exporter calls `create_writer()` in its export workflow. CSV and JSON exporter subclasses override that method to supply their respective writers.
+
+```mermaid
+flowchart TD
+    base["Report exporter"] -->|calls| method["create_writer"]
+    csv["CSV exporter"] -->|overrides| method
+    json["JSON exporter"] -->|overrides| method
+    csv -->|creates| csvWriter["CSV writer"]
+    json -->|creates| jsonWriter["JSON writer"]
+```
+
+#### Prototype
+
+Create an object by copying an existing, configured instance. A provisioner clones a deployment configuration and overrides the region for the new deployment. Copy mutable nested values when the clone needs to change them independently.
+
+```mermaid
+flowchart TD
+    prototype["Deployment prototype"] -->|clone| first["Config A"]
+    prototype -->|clone| second["Config B"]
+    first -->|set region| a["Deployment A"]
+    second -->|set region| b["Deployment B"]
+```
+
+#### Singleton
+
+Ensure a class has one instance within a defined runtime scope and provide an access point to that instance. Two components in the same process can retrieve the same configuration registry. Concurrent initialization must be safe, and each service replica has its own process scope.
+
+```mermaid
+flowchart TD
+    api["API handler"] --> accessor["Registry accessor"]
+    worker["Background task"] --> accessor
+    accessor -->|returns the same instance| registry["Configuration registry"]
+```
+
+### Structural patterns
+
+#### Adapter
+
+Translate between an interface a caller expects and an existing interface. A storage adapter implements the application's `upload()` contract using a vendor SDK's `put_object()` call, mapping parameters and errors at the boundary.
+
+```mermaid
+sequenceDiagram
+    participant App as Application
+    participant Adapter as Storage adapter
+    participant SDK as Vendor SDK
+    App->>Adapter: upload(document)
+    Adapter->>SDK: put_object(bucket, key, bytes)
+    SDK-->>Adapter: Vendor response
+    Adapter-->>App: Upload result
+```
+
+#### Bridge
+
+Separate an abstraction from its implementation so the two can vary independently. Alert and status notifications define different message behavior and each delegates delivery to an injected email or SMS sender. Adding another notification type or delivery channel requires extending only that side.
+
+```mermaid
+flowchart TD
+    alert["Alert notification"] --> transport["Delivery interface"]
+    status["Status notification"] --> transport
+    transport --> email["Email sender"]
+    transport --> sms["SMS sender"]
+```
+
+#### Composite
+
+Give individual objects and groups the same interface so clients can treat a tree uniformly. A deployment step and a group of steps both implement `run()`. A group calls `run()` on each child, which can itself be a group.
+
+```mermaid
+flowchart TD
+    workflow["Deployment group"] --> validate["Validate step"]
+    workflow --> provision["Provisioning group"]
+    provision --> network["Create network step"]
+    provision --> compute["Create server step"]
+```
+
+#### Decorator
+
+Wrap an object with another object that implements the same interface to add behavior. A metrics wrapper around a payment gateway records how long a charge takes, and a tracing wrapper can be stacked around it. Wrapper order determines which work each layer sees.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Trace as Tracing gateway
+    participant Metrics as Metrics gateway
+    participant Gateway as Payment gateway
+    Client->>Trace: charge(request)
+    Trace->>Metrics: charge(request)
+    Metrics->>Gateway: charge(request)
+    Gateway-->>Metrics: Receipt
+    Metrics->>Metrics: Record duration
+    Metrics-->>Trace: Receipt
+    Trace-->>Client: Receipt
+```
+
+#### Facade
+
+Expose a simple entry point for a common operation across a subsystem. A provisioning facade offers `create_environment()` and coordinates networking, compute, and storage behind that call. The caller can work with one operation and one result.
+
+```mermaid
+flowchart TD
+    client["API handler"] --> facade["Provisioning facade"]
+    facade --> network["Network service"]
+    facade --> compute["Compute service"]
+    facade --> storage["Storage service"]
+```
+
+#### Flyweight
+
+Reduce memory by sharing immutable state across many objects and keeping per-object state separate. Millions of log entries can refer to a small set of shared format descriptors, while each entry stores its own timestamp and message values.
+
+```mermaid
+flowchart TD
+    first["Entry A: timestamp and values"] --> shared["Shared format descriptor"]
+    second["Entry B: timestamp and values"] --> shared
+    third["Entry C: timestamp and values"] --> shared
+```
+
+#### Proxy
+
+Place a stand-in in front of a real object to control access through the same interface. A document store proxy checks permissions before forwarding a read to the real store. Other proxies can defer initialization or forward operations to a remote service.
+
+```mermaid
+flowchart TD
+    client["Document API"] --> proxy["Document store proxy"]
+    proxy --> decision{"Read allowed?"}
+    decision -->|yes| store["Real document store"]
+    decision -->|no| denied["Access denied"]
+```
+
+### Behavioral patterns
+
+#### Chain of Responsibility
+
+Pass a request through linked handlers. Each handler decides whether to handle the request, reject it, or pass it onward. In an API chain, authentication and quota checks can each stop the request before it reaches the endpoint.
+
+```mermaid
+flowchart TD
+    request["API request"] --> auth{"Authenticated?"}
+    auth -->|yes| quota{"Quota available?"}
+    auth -->|no| unauthorized["Unauthorized response"]
+    quota -->|yes| endpoint["Endpoint handler"]
+    quota -->|no| limited["Rate limit response"]
+```
+
+#### Command
+
+Encapsulate a request as an object with an operation and the data it needs. A scheduler dispatches a `RotateSecret` command, and a worker executes it through a vault service. This decouples the caller that schedules the work from the component that performs it.
+
+```mermaid
+sequenceDiagram
+    participant Scheduler
+    participant Worker
+    participant Command as RotateSecret command
+    participant Vault as Vault service
+    Scheduler->>Worker: Dispatch command with secret ID
+    Worker->>Command: execute()
+    Command->>Vault: rotate(secretId)
+    Vault-->>Command: Result
+    Command-->>Worker: Result
+```
+
+#### Interpreter
+
+Represent a small language's grammar as expression objects that evaluate against a context. A search filter such as `status = open AND priority = high` becomes an `AND` expression with two comparison expressions. Each comparison evaluates against the same record, and `AND` combines the results.
+
+```mermaid
+flowchart TD
+    filter["Filter text"] -->|parse| andExpr["AND expression"]
+    andExpr --> status["Check open status"]
+    andExpr --> priority["Check high priority"]
+    status --> record["Record context"]
+    priority --> record
+```
+
+#### Iterator
+
+Traverse a collection through a common interface while the iterator manages position and traversal details. A paginated user iterator yields one user at a time and fetches the next page when its current page is exhausted.
+
+```mermaid
+sequenceDiagram
+    participant Caller
+    participant Iterator as User iterator
+    participant API as Users API
+    Caller->>Iterator: next()
+    alt Current page has a user
+        Iterator-->>Caller: Next user
+    else Current page exhausted with cursor
+        Iterator->>API: Fetch page using cursor
+        API-->>Iterator: Users and next cursor
+        Iterator-->>Caller: First user of new page
+    else No more users
+        Iterator-->>Caller: End of iteration
+    end
+```
+
+#### Mediator
+
+Move coordination rules into a mediator so participants can work through it. When a shipping address changes, a checkout mediator tells the shipping component to refresh its options and the totals component to recalculate. Each component can focus on its own behavior.
+
+```mermaid
+flowchart TD
+    address["Address component"] -->|address changed| mediator["Checkout mediator"]
+    mediator -->|refresh options| shipping["Shipping component"]
+    mediator -->|recalculate total| total["Totals component"]
+```
+
+#### Memento
+
+Capture an object's internal state so the object can restore it later. An editor creates a snapshot before each edit, and undo history stores that snapshot as an opaque token. The editor reads the snapshot when undoing the edit.
+
+```mermaid
+sequenceDiagram
+    participant History as Undo history
+    participant Editor
+    History->>Editor: Request snapshot before edit
+    Editor-->>History: Memento
+    Editor->>Editor: Apply edit
+    History->>Editor: Restore saved memento
+    Editor->>Editor: Restore prior state
+```
+
+#### Observer
+
+Let subscribers register for notifications when a subject changes. When an order changes status, the order subject notifies subscribers such as a UI updater and an audit listener. Subscribers can be registered independently of the subject.
+
+```mermaid
+flowchart TD
+    change["Order status change"] --> subject["Order subject"]
+    subject -->|notify| ui["UI updater"]
+    subject -->|notify| audit["Audit listener"]
+```
+
+#### State
+
+Delegate an object's behavior to the object representing its current state. An order in the unpaid state can accept payment and move to paid. Its paid state handles cancellation by requesting a refund. The same cancellation operation can have different behavior in the unpaid state.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Unpaid
+    Unpaid --> Paid: Accept payment
+    Unpaid --> Cancelled: Cancel order
+    Paid --> RefundPending: Cancel and request refund
+    RefundPending --> Cancelled: Refund confirmed
+```
+
+#### Strategy
+
+Define interchangeable algorithms behind a common interface and let the caller or configuration select one. A checkout service can use a fixed-discount or percentage-discount strategy without changing its checkout flow.
+
+```mermaid
+flowchart TD
+    config["Discount configuration"] -->|selects| strategy["Pricing strategy interface"]
+    checkout["Checkout service"] -->|calculates total| strategy
+    strategy --> fixed["Fixed discount"]
+    strategy --> percentage["Percentage discount"]
+```
+
+#### Template Method
+
+Define a workflow's step order in a base class and let subclasses implement selected steps. A provisioning workflow always validates, provisions, and verifies. OCI and AWS subclasses implement the provisioning step using their respective clients.
+
+```mermaid
+flowchart TD
+    base["Base provisioning workflow"] --> validate["Validate"]
+    validate --> provision["Provision hook"]
+    provision --> verify["Verify"]
+    oci["OCI workflow"] -->|implements| provision
+    aws["AWS workflow"] -->|implements| provision
+```
+
+#### Visitor
+
+Put an operation that applies to several element types in a separate visitor. Each element's `accept()` method calls the visitor method for its own type. A cost visitor can price compute and storage resources differently, and an audit visitor can be added using the same element classes. This works best when element types stay stable because new types require updates to existing visitors.
+
+```mermaid
+sequenceDiagram
+    participant Scan as Resource scan
+    participant Compute as Compute resource
+    participant Storage as Storage resource
+    participant Visitor as Cost visitor
+    Scan->>Compute: accept(visitor)
+    Compute->>Visitor: visitCompute(this)
+    Scan->>Storage: accept(visitor)
+    Storage->>Visitor: visitStorage(this)
+```
 
 ## 1. Strategy vs. a simple conditional?
 

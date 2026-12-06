@@ -2,7 +2,7 @@
 
 [Study index](README.md) · Related: [Kubernetes](../Cheatsheets/Kubernetes.md), [workflows](Workflow_Orchestration.md), [security](Multi_Tenancy_Security.md).
 
-This guide owns tool ownership, delivery stages, images, cleanup, and operational cost. State, locking, plans, drift, modules, and partial-apply recovery are explained once in [Terraform](../Cheatsheets/Terraform.md).
+See [Terraform](../Cheatsheets/Terraform.md) for state, locking, plans, drift, modules, and partial-apply recovery.
 
 ## Contents
 

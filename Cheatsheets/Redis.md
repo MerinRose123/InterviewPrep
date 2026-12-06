@@ -2,7 +2,7 @@
 
 [Repository guide](../README.md) · Related: [caching design](../System_Design/Caching_Performance.md), [Celery](Celery.md), [database fundamentals](Database.md).
 
-Use this guide for Redis mechanics. Cache-aside, stale-refill races, stampede prevention, and CDN policy are explained in the caching-design guide rather than repeated here. Verify features against the deployed Redis product/version.
+Verify feature support against your deployed Redis product and version.
 
 ## Contents
 

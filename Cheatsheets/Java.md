@@ -639,6 +639,37 @@ System.out.println(names.get(new CustomerKey(7, 42))); // Ada
 
 **Dig deeper:** why override both methods? What if every key returns hash code 1? How does `TreeMap` define duplicate keys? How would database-generated IDs affect entity equality before/after persistence?
 
+#### What happens when a mutable `Employee` is a map key?
+
+```java
+Map<Employee, String> map = new HashMap<>(); // Repeat with ConcurrentHashMap
+Employee e1 = new Employee(1, "Abc");
+map.put(e1, "test");
+
+Employee e2 = e1; // Same object, not a copy
+e2.id = 2;
+e2.setName("Xyz");
+
+Employee e3 = new Employee(1, "Abc"); // A different object
+System.out.println(map.get(e1));
+System.out.println(map.get(e2));
+System.out.println(map.get(e3));
+```
+
+Assume `Employee.equals()` and `hashCode()` use both mutable fields, `id` and `name`. The conventional result for **both** map implementations is:
+
+```text
+null
+null
+null
+```
+
+`e1` and `e2` refer to the same mutated object. The map placed that key using its original hash, but lookup now computes a hash from `(2, "Xyz")`; it no longer finds the entry at the original hash. `e3` has the original values, but it is compared with the key object as it exists now, `(2, "Xyz")`, so it is not equal and also misses.
+
+The exact output depends on `Employee` equality and hash behavior. If it inherits `Object.equals()`/`Object.hashCode()`, the first two lookups print `test` because they use the identical object and identity hash; the third prints `null` because it is a different object. If mutable fields are not included in `hashCode()`, lookup can behave differently again. The safe rule is to use immutable map keys, or at least fields whose equality and hash never change while stored.
+
+`ConcurrentHashMap` does not fix mutable keys: its thread safety protects concurrent map operations, not changes to key objects. Its `get` returns `null` for a missing key just like `HashMap` (though `ConcurrentHashMap` forbids null keys and values). These examples have no concurrent operations, so both implementations have the same key-mutation issue.
+
 ### 2. Is Java pass-by-reference? Why does reassignment not affect the caller?
 
 Java always passes values. For an object argument, the copied value is a reference: mutation can be visible through that reference, but replacing the local reference does not replace the caller's variable.

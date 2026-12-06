@@ -35,3 +35,65 @@ Choose a real disagreement, even if the team ultimately chose the other approach
 **Mentoring answer structure.** Describe what your teammate wanted to learn, how you adapted your support, and when you handed the work back. Close with something they could do independently afterwards.
 
 [EventOps contributions](../Projects/EventOps/01_Project_Overview.md#my-contributions)
+
+## Role, ownership, and career-fit questions
+
+These are useful behavioural and recruiter-screening prompts. Keep answers conversational, distinguish your individual work from team outcomes, and use the detailed project guides when an interviewer asks for technical depth.
+
+### 6. Can you give me a high-level overview of your current role and last couple of roles?
+
+“I’m a Senior Software Engineer at Oracle, working on PeopleSoft Cloud Manager, a platform for provisioning and managing PeopleSoft environments on OCI. My work has focused on backend engineering, cloud infrastructure, automation, reliability, and lifecycle workflows such as provisioning, cloning, bootstrap, and upgrades. I work across Python, Java, SQL, OCI services, databases, Terraform, Docker, and CI/CD.
+
+“Before Oracle, I was a Full Stack Developer at InApp, where I built applications with Python, Django, Flask, PostgreSQL, Celery, Angular, and JavaScript. That gave me a strong foundation in APIs and end-to-end application development. Across 7+ years in software engineering, I’ve increasingly focused on backend, platform, cloud, and distributed-systems work.”
+
+**Follow-up:** Be ready to name one concrete feature and your own contribution at each role. For Cloud Manager, see [PeopleSoft project overview](../Projects/PeopleSoft/01_Project_Overview.md).
+
+### 7. What was your most complex project? What is your experience improving performance or scalability?
+
+“One of the most complex systems I’ve worked on is PeopleSoft Cloud Manager. It is a mature platform with multiple application, database, and cloud-infrastructure components. A change to a provisioning or upgrade workflow can cross service boundaries and leave resources in partially completed states, so I had to understand dependencies, failure scenarios, and recovery as well as implement the feature.
+
+“My work included provisioning, cloning, bootstrap, upgrades, infrastructure automation, and database-backed workflows. For performance and scalability, I look beyond adding compute: I consider database work, resource utilization, automation bottlenecks, and how reliably workflows recover. Resource and cleanup improvements contributed to a reported 25% reduction in cloud costs. I also improved CI/CD workflows and reduced manual steps.”
+
+When asked for proof, explain the cost comparison and the specific changes behind it. Don’t present customer count as throughput or claim a latency improvement without a measurement. See [PeopleSoft engineering challenges](../Projects/PeopleSoft/03_Engineering_Challenges.md) and [scaling and failure scenarios](../Projects/PeopleSoft/04_Scaling_and_Failure_Scenarios.md).
+
+### 8. What is your current team structure, and how does the team collaborate?
+
+“My current team has about ten people, including engineers, an architect, and a manager. We discuss technical approaches through design reviews and day-to-day conversations, and use code reviews and Jira to track work. Since Cloud Manager depends on other platform, infrastructure, and database components, some features also need coordination with partner teams. I’m comfortable owning work independently while keeping those teams involved when an interface or dependency affects the solution.”
+
+Give a real example of a cross-team dependency if asked; avoid implying that every feature required the same teams or process.
+
+### 9. How is work distributed, and how much ownership do you have?
+
+“Work is prioritized around customer feedback, product requirements, and organizational priorities. For a feature, I’m generally expected to analyze the requirements and edge cases, help produce the functional design, then work through the technical design and implementation. Depending on the feature, that can involve Java, Python, shell scripting, Terraform, or Puppet.
+
+“I’ve owned work end to end. One example is password manager functionality: I took it from functional analysis and design through technical design and backend implementation, then followed customer feedback with fixes and improvements. I’ve also owned parts of environment cloning, bootstrap, and upgrade workflows.”
+
+### 10. How is success measured? How do you separate your contribution from the team’s?
+
+“We look at customer impact, quality, reliability, delivery, performance, and operational efficiency. Examples of outcomes associated with my work include the reported 25% cloud-cost reduction, faster CI/CD workflows, reduced manual effort, and centralized credential management. I treat product delivery as a team result rather than assigning myself a percentage of the whole release. For features I own, I’m accountable for my analysis, design, implementation, debugging, and follow-up; cross-team dependencies and the final product outcome are shared.”
+
+Use the same metric definition and time period as the underlying measurement. If asked to quantify build speed or manual effort, provide the measured baseline only if you can substantiate it.
+
+### 11. Give an example of a change you drove.
+
+“I noticed recurring manual work in engineering workflows such as provisioning, upgrades, validation, and troubleshooting. I worked on automating parts of those workflows and integrating the improvements into how the team worked, rather than leaving them as one-off scripts. I also contributed to engineering tools for log analysis and troubleshooting. The reported result was about a 30% productivity improvement in the relevant workflows.
+
+“Another example was centralized credential management with OCI Vault and automated rotation. That reduced manual credential handling and made the process easier to maintain. In both cases, I helped identify the recurring problem, align on an approach, implement the change, and follow up on its impact.”
+
+Be precise about which workflow the 30% refers to, how it was measured, and which parts you personally implemented. For the Vault story, see [credential rotation and recovery](../Projects/PeopleSoft/Cloud_Manager.md#how-oci-vault-protects-credentials).
+
+### 12. Which cloud services do you know, and which have you used hands on?
+
+“My strongest hands-on cloud experience is with OCI. I’ve worked with Compute, Storage, databases, Vault, Auto Scaling, networking, and Exadata in the context of provisioning and managing PeopleSoft environments. I’ve also worked with Terraform for infrastructure as code. I have experience with AWS, including EC2 and S3, though OCI is where I have the deeper platform experience.”
+
+Separate services you configured or operated from services you have only studied, and connect each to a real workflow when possible.
+
+### 13. What would your ideal next role look like?
+
+“I’m looking for a Senior Software Engineer or Senior Backend/Platform Engineer role where I can solve meaningful problems in scalable systems. I’m especially interested in distributed systems, backend architecture, cloud platforms, performance, reliability, APIs, databases, and developer productivity. I value technical ownership across the lifecycle: understanding the problem, shaping the design, implementing it, operating it, and measuring whether it helped.”
+
+### 14. What technologies are you most comfortable with?
+
+“My strongest areas are Python, Java, backend development, SQL and databases, cloud and platform engineering, and infrastructure automation. I’ve worked with Django, Flask, REST APIs, Celery, PostgreSQL, Oracle Database, MongoDB, Redis, OpenSearch, OCI, AWS, Docker, Terraform, Jenkins, and CI/CD. Python and Java are my strongest programming languages. I’m comfortable learning or working across a broader stack when the problem calls for it.”
+
+Tailor the list to the role, and distinguish deep hands-on experience from familiarity. See the [project interview guides](../Projects/README.md) for examples to support the claims.

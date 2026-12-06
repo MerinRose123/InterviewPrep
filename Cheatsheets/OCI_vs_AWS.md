@@ -193,4 +193,4 @@ Keep studied AWS mappings separate from production AWS experience.
 
 **Final line to remember:** “OCI is worth evaluating early for Oracle-centered enterprise workloads; AWS is worth evaluating early for applications aligned with its managed services and an existing AWS platform. Requirements and measured evidence decide.”
 
-Product details checked against linked primary documentation on 28 October 2026. Verify current regional availability, pricing, licensing and application certification for a real deployment.
+Verify current regional availability, pricing, licensing and application certification for a real deployment.

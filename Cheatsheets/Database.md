@@ -610,20 +610,9 @@ Choose the model that makes the required invariants and access patterns easiest 
 
 ## Practical SQL scaling and isolation questions
 
-### Coverage of the requested interview topics
-
-| Topic | Existing foundation | Practical material to study |
-|---|---|---|
-| Indexing | Index commands, tree structures, clustered/non-clustered | Query-to-index workflow below; [Django indexing](Django_Flask.md#django-indexing-practical-interview-questions) |
-| Transactions | ACID and transfer example | Inventory race, external side effects, retry boundaries below |
-| Isolation | Four levels summarized | PostgreSQL-specific guarantees and write skew below |
-| Replication | Previously brief scaling/MongoDB notes | Dedicated replication section below |
-| Read replicas | Previously a brief scaling comparison | Freshness, routing, failover, Django usage below |
-| Partitioning | Concept and comparison | Range partition SQL and decision criteria below |
-| Sharding | Benefits, routing, joins | Shard-key choices, hot tenants, migration costs below |
-| NoSQL | SQL comparison, MongoDB, Redis | Workload-based selection and deep follow-ups below |
-
 ### 1. How would you choose an index for a slow endpoint?
+
+See also [Django indexing](Django_Flask.md#django-indexing-practical-interview-questions).
 
 **Scenario:** show a tenant's latest paid orders. Start with the actual SQL, frequency, data volume/distribution, requested columns, and latency. Remove N+1 queries/unnecessary rows before assuming an index is the only issue.
 

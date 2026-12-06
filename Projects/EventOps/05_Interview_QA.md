@@ -1,11 +1,6 @@
 # EventOps: interview questions and answers
 
-**InApp | September 2019-November 2021 | Merin Rose Tom**
-
 [Project architecture, technology stack, workflows, and contributions](01_Project_Overview.md)
-
-The project description above is followed here by introductions, structured decision deep dives, and quick revision questions. Deep dives follow mechanism → example → tradeoff → failure → evidence. Evidence states what was confirmed, what is tentative, and what would verify a proposed explanation.
-
 
 ### 30-second introduction
 

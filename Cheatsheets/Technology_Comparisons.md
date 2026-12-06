@@ -1,7 +1,5 @@
 # Backend and cloud technology comparisons
 
-**Interview translation guide | Reviewed 28 October 2026**
-
 [Architecture guide](../Projects/PeopleSoft/Runtime_Architecture.md) · [Cloud Manager guide](../Projects/PeopleSoft/Cloud_Manager.md) · [Terraform guide](Terraform.md) · [Debugging stories](../Projects/PeopleSoft/Debugging_Stories.md)
 
 This is a general role-and-tradeoff comparison guide using PeopleSoft as a worked example. Project architecture and personal contributions remain in the linked project guides.

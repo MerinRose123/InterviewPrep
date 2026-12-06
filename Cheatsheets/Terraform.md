@@ -1,12 +1,10 @@
 # Terraform: execution, state, OCI provisioning, and interview guide
 
-**General infrastructure guide with OCI examples | Research reviewed 28 October 2026**
-
 [Cloud Manager guide](../Projects/PeopleSoft/Cloud_Manager.md) · [PeopleSoft architecture](../Projects/PeopleSoft/Runtime_Architecture.md) · [Project interview Q&A](../Projects/PeopleSoft/05_Interview_QA.md)
 
 [Technology comparisons](Technology_Comparisons.md) explains the boundaries between IaC, configuration management, machine images, containers, and product lifecycle orchestration.
 
-This guide explains Terraform's general mechanisms and uses OCI/PeopleSoft examples. The exact Terraform/OpenTofu versions, backend, modules, authentication mode, and Cloud Manager invocation path must match your implementation. Examples are study material; no cloud resources were created to write this guide.
+The examples use OCI and PeopleSoft. Match the Terraform/OpenTofu version, backend, modules, authentication mode, and Cloud Manager invocation path to your implementation.
 
 ## Contents
 

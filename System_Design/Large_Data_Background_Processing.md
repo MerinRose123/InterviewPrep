@@ -1,8 +1,6 @@
 # Large Data and Background Processing Interview Cheat Sheet
 
-[Study index](README.md) · Related: [messaging](../Cheatsheets/Kafka.md), [memory profiling](Memory_Profiling_Performance.md), [workflows](Workflow_Orchestration.md).
-
-This guide owns provider-independent pipeline design. For Celery-specific APIs and configuration, follow the linked technology guide.
+[Study index](README.md) · Related: [Celery](../Cheatsheets/Celery.md), [messaging](../Cheatsheets/Kafka.md), [memory profiling](Memory_Profiling_Performance.md), [workflows](Workflow_Orchestration.md).
 
 ## Contents
 

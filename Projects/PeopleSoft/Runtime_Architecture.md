@@ -1,7 +1,5 @@
 # PeopleSoft architecture and its distributed mechanisms
 
-**Interview deep dive | Merin Rose Tom | Research reviewed 28 October 2026**
-
 Companion: [Cloud Manager project and orchestration guide](Cloud_Manager.md).
 
 [Dedicated interview questions and answers](05_Interview_QA.md) — 50 questions across both guides.

@@ -21,8 +21,8 @@ InterviewPrep/
 ## Scenario practice
 
 - [Technical interview questions](Questions/Questions.md) cover backend APIs, data and SQL, Python, AWS, and fraud detection.
-- [System design interview questions](Questions/System_Design_Questions.md) cover chatbots, food delivery, centralized logging, and notifications.
-- [Behavioural interview questions](Questions/Behavioural.md) cover end-to-end feature design, disagreements, production incidents, bug troubleshooting, and mentoring or feature leadership.
+- [System design interview questions](Questions/System_Design_Questions.md) cover chatbots, food delivery, centralized logging, notifications, analytics dashboards, and a centralized rate-limiting platform.
+- [Behavioural and role-screening questions](Questions/Behavioural.md) cover end-to-end feature design, disagreements, production incidents, ownership, team collaboration, career fit, and mentoring or feature leadership.
 
 ## Languages and fundamentals
 
@@ -50,7 +50,7 @@ InterviewPrep/
 | Content | What it contains |
 |---|---|
 | [Networking fundamentals](System_Design/Networking.md) | DNS, TCP/UDP, TLS, HTTP, CIDR, routing, proxies, latency, and troubleshooting |
-| [System design study index](System_Design/README.md) | 17 architecture guides, technology companion links, suggested study order, and practical design exercises |
+| [System design study index](System_Design/README.md) | Architecture guides, technology companion links, suggested study order, and practical design exercises |
 | [Project interview guides](Projects/README.md) | PeopleSoft Cloud Manager, EventOps, and Gordian; architecture, distributed-system failures, scaling, personal contributions, and interview Q&A |
 
 ## Cloud, infrastructure, and technology guides

@@ -1,17 +1,12 @@
 # PeopleSoft: interview questions and answers
 
-**Start with 12 applied senior-engineer interview drills; 50 foundational and reference questions follow.**
-
-Use this file for spoken practice; see the shared [practice method](../../README.md#revision-priority).
-
-The answers are collected from the two researched guides. Follow their references and diagrams for deeper study:
-
 - [Cloud Manager project and orchestration guide](Cloud_Manager.md)
 - [PeopleSoft architecture and distributed mechanisms](Runtime_Architecture.md)
-- [Terraform execution and state guide, including 12 additional interview answers](../../Cheatsheets/Terraform.md)
+- [Terraform execution and state guide](../../Cheatsheets/Terraform.md)
 - [OCI Vault master keys, security, and credential rotation](Cloud_Manager.md#how-oci-vault-protects-credentials)
 - [Technology comparisons with familiar backend and cloud stacks](../../Cheatsheets/Technology_Comparisons.md)
 - [Real debugging stories: CM 16 OCI CLI dependency failure](Debugging_Stories.md)
+- [Interview practice method](../../README.md#revision-priority)
 
 
 ## Priority 1 — Realistic senior-engineer interview drills

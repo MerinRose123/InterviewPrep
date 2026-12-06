@@ -1,7 +1,5 @@
 # EventOps — project overview, stack and contributions
 
-**InApp | September 2019-November 2021 | Merin Rose Tom**
-
 [Interview questions and answers](05_Interview_QA.md)
 
 

@@ -2,7 +2,7 @@
 
 Start with the short answer, explain one example, then discuss a tradeoff or failure case. Examples are study snippets; JSX requires a React setup. React examples use function components. Angular examples and terminology refer to Angular, not AngularJS; check the version used by your project.
 
-Study in order, or jump directly to the framework you need. Keep each answer to 30–60 seconds before going deeper.
+Keep each answer to 30–60 seconds before going deeper.
 
 - [Fundamentals](#fundamentals): [DOM](#what-is-the-dom-what-data-structure-is-behind-it), [framework choices](#why-react-or-angular-instead-of-plain-htmlcss), [components](#what-is-a-component), [side effects](#what-is-a-side-effect), [Promises](#what-is-a-promise), [async/await](#asyncawait-and-error-handling), [event loop](#event-loop-and-output-questions), [JavaScript](#javascript-fundamentals), [HTML/CSS/accessibility](#html-css-and-accessibility), [browser storage/security](#browser-storage-and-security), [scenarios](#practical-frontend-scenarios).
 - [Angular](#angular): [TypeScript](#typescript-what-does-it-add-to-javascript), [component communication](#how-do-components-communicate), [lifecycle](#constructor-vs-ngoninit-vs-ngonchanges), [forms](#reactive-forms-vs-template-driven-forms), [RxJS](#promise-vs-observable-and-which-rxjs-operator-should-i-choose), [routing](#guards-resolvers-and-lazy-routes), [change detection](#change-detection-onpush-and-signals).

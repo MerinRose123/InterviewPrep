@@ -1,6 +1,6 @@
 # System Design Interview Preparation
 
-Practical senior-engineer revision: **17 architecture and system-design guides plus this index**. Technology-specific references live in [Cheatsheets](../Cheatsheets). Each sheet combines mechanisms, examples, tradeoffs, failure scenarios, verification, and deeper follow-up questions. Diagrams/configuration are explanatory; placeholders and example numbers must be adapted and measured before use.
+Technology-specific references live in [Cheatsheets](../Cheatsheets). Each sheet combines mechanisms, examples, tradeoffs, failure scenarios, verification, and deeper follow-up questions. Diagrams/configuration are explanatory; placeholders and example numbers must be adapted and measured before use.
 
 ## Priority track: microservices, scaling, and distributed systems
 

@@ -2,8 +2,6 @@
 
 [Study index](README.md) · Related: [AWS](../Cheatsheets/AWS.md), [REST APIs](REST_API_Design.md), [distributed systems](Distributed_Systems.md), [observability](Observability.md).
 
-Use this guide for provider-independent mechanisms and diagnosis. AWS resource configuration belongs in the AWS guide; HTTP endpoint design and authentication have their own linked guides.
-
 ## Contents
 
 - [Request journey](#what-happens-when-you-enter-an-https-url)

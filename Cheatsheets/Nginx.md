@@ -2,7 +2,7 @@
 
 [Repository guide](../README.md) · Related: [Networking](../System_Design/Networking.md#reverse-proxy-load-balancer-cdn-and-service-discovery), [microservices](../System_Design/Microservices.md), [EventOps experience](../Projects/EventOps/05_Interview_QA.md#architecture-decision-deep-dives).
 
-This guide owns Nginx configuration, request handling, and diagnostics. General proxy/load-balancer concepts live in Networking; EventOps describes your actual routing work. Examples below are illustrative and do not establish historical production settings. Verify directives against your installed Nginx version/modules.
+The examples use illustrative settings. Verify directives against your installed Nginx version and modules.
 
 ## Contents
 

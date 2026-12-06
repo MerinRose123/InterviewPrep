@@ -1,7 +1,5 @@
 # PeopleSoft Cloud Manager: project, orchestration, and interview guide
 
-**Merin Rose Tom | Oracle, November 2021–October 2026 | Research reviewed 28 October 2026**
-
 Companion: [PeopleSoft architecture and distributed mechanisms](Runtime_Architecture.md).
 
 [Dedicated interview questions and answers](05_Interview_QA.md) — 50 questions across both guides.
